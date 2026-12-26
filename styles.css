@@ -70,11 +70,6 @@ p {
   transition: 0.3s;
 }
 
-.profile-img:hover {
-  transform: scale(1.03);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
-}
-
 /* ================= Competitions ================= */
 .competitions {
   margin-bottom: 80px;
@@ -92,13 +87,6 @@ p {
     rgba(255, 255, 255, 0.04)
   );
   transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.competition-card:hover {
-    transform: scale(1.01);
-    box-shadow:
-        0 0 15px rgba(255,215,0,.3),
-        0 0 35px rgba(255,215,0,.15);
 }
 
 .competition-card > *:not(canvas) {
@@ -177,6 +165,12 @@ p {
     list-style: none;
 }
 
+.competition-details summary:focus-visible,
+.architecture-diagram:focus-visible {
+    outline: 2px solid #62aeff;
+    outline-offset: 3px;
+}
+
 .competition-details summary::-webkit-details-marker {
     display: none;
 }
@@ -212,7 +206,8 @@ p {
     height: auto;
     object-fit: contain;
     border-radius: 10px;
-    margin: 1rem;
+    margin: 1rem 0;
+    box-sizing: border-box;
 }
 
 .competition-facts {
@@ -250,6 +245,7 @@ p {
     font-size: 13px;
     font-weight: 500;
     text-decoration: none;
+    overflow-wrap: anywhere;
     transition: color 0.2s ease,
                 transform 0.2s ease;
 }
@@ -281,12 +277,18 @@ p {
     line-height: 1.5;
 }
 
-.architecture-diagram pre {
+.architecture-diagram {
+    display: block;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    box-sizing: border-box;
     font-family: monospace;
     font-size: 0.8rem;
     line-height: 1.5;
     overflow-x: auto;
     white-space: pre;
+    overscroll-behavior-inline: contain;
     padding: 1rem;
     background: #181818;
     border-radius: 8px;
@@ -339,17 +341,13 @@ p {
 
 .card {
   display: block;
+  min-width: 0;
   background: #1a1a1a;
   padding: 20px;
   border-radius: 12px;
   text-decoration: none;
   color: inherit;
   transition: 0.2s;
-}
-
-.card:hover {
-  transform: translateY(-6px) scale(1.02);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
 .card span {
@@ -459,15 +457,11 @@ p {
   font-size: 17px;
   font-weight: 700;
   text-decoration: none;
+  overflow-wrap: anywhere;
 
   border-bottom: 1px solid rgba(255, 255, 255, 0.7);
   transition: opacity 0.2s ease;
 }
-
-.contact-email:hover {
-  opacity: 0.7;
-}
-
 
 /* ================= MOBILE ================= */
 @media (max-width: 768px) {
@@ -499,6 +493,8 @@ p {
   .buttons a {
     width: 100%;
     max-width: 260px;
+    min-height: 44px;
+    box-sizing: border-box;
     text-align: center;
   }
 }
@@ -513,10 +509,27 @@ p {
   }
 }
 
+@media (max-width: 768px) {
+  .competition-details summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 14px 0 8px;
+    line-height: 1.5;
+  }
+
+  .competition-link,
+  .contact-email {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+}
+
 /* ================= LINKS ================= */
 a {
   color: #62aeff;
   text-decoration: none;
+  overflow-wrap: anywhere;
   transition: color 0.2s ease;
 }
 
@@ -531,6 +544,29 @@ a:hover {
 a:focus-visible {
   outline: 2px solid #62aeff;
   outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .profile-img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  .competition-card:hover {
+    transform: scale(1.01);
+    box-shadow:
+      0 0 15px rgba(255, 215, 0, 0.3),
+      0 0 35px rgba(255, 215, 0, 0.15);
+  }
+
+  .card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .contact-email:hover {
+    opacity: 0.7;
+  }
 }
 
 /* ================= FOOTER ================= */
