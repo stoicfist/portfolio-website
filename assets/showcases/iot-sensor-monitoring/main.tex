@@ -1,0 +1,284 @@
+\documentclass[11pt,a4paper]{article}
+
+% =====================================================================
+% 1. Packages
+% =====================================================================
+% Language and typography
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{lmodern}
+
+% Layout and tables
+\usepackage{geometry}
+\usepackage[table]{xcolor}
+\usepackage{fancyhdr,lastpage}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{float}
+
+% Graphics and PDF metadata
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage{hyperref}
+
+% =====================================================================
+% 2. Document configuration
+% =====================================================================
+\newcommand{\documentTitle}{IoT Sensor Monitoring}
+\newcommand{\documentSubtitle}{Temperatur messen, live anzeigen und bei Hitze Alarm geben}
+\newcommand{\studentOne}{Name1}
+\newcommand{\studentTwo}{Name2}
+\newcommand{\teacher}{Name}
+\newcommand{\warningThreshold}{28}
+\newcommand{\alarmThreshold}{30}
+\newcommand{\offlineTimeout}{15}
+
+% =====================================================================
+% 3. Visual design
+% =====================================================================
+\geometry{margin=22mm,headheight=14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{accent} IoT Sensor Monitoring}
+\fancyhead[R]{\small\sffamily\color{gray} Technische Dokumentation}
+\fancyfoot[R]{\small\sffamily\color{gray}\thepage\ / \pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0pt}
+
+\definecolor{accent}{HTML}{146B72}
+\definecolor{commandcolor}{HTML}{C47A24}
+\definecolor{statusgreen}{HTML}{27864B}
+\definecolor{statusyellow}{HTML}{A47A10}
+\definecolor{statusred}{HTML}{C73535}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=accent,
+    pdftitle={\documentTitle},
+    pdfauthor={},
+    pdfsubject={Technisches Beispieldokument}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\setlist{leftmargin=*,nosep,topsep=3pt}
+\renewcommand{\arraystretch}{1.15}
+
+% =====================================================================
+% 4. Reusable document elements
+% =====================================================================
+\newcommand{\field}[1]{%
+    \par\vspace{8pt}%
+    {\large\sffamily\bfseries\color{accent}#1}\par\nobreak\vspace{1pt}%
+    {\color{accent!35}\hrule height 0.4pt}\nobreak\vspace{4pt}%
+}
+
+\newcommand{\mqtt}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\celsius}[1]{#1\,^\circ\mathrm{C}}
+
+\newcommand{\documentHeader}{%
+    {\small\sffamily\color{accent}\bfseries
+        TECHNISCHE DOKUMENTATION / BEISPIELDOKUMENT
+    }\par\vspace{8pt}
+
+    {\Huge\sffamily\bfseries\documentTitle}\par\vspace{4pt}
+
+    {\color{gray}\documentSubtitle}\par\vspace{12pt}
+
+    \begin{tabularx}{\linewidth}{@{}p{35mm}X@{}}
+        \textbf{Schüler}    & \studentOne, \studentTwo \\
+        \textbf{Lehrperson} & \teacher \\
+    \end{tabularx}
+
+    \par\vspace{8pt}
+}
+
+\newcommand{\signatureBlock}{%
+    \par\vspace{12mm}
+
+    {\large\sffamily\bfseries\color{accent}Unterschriften}
+
+    \par\vspace{15mm}
+
+    \begin{tabularx}{\linewidth}{@{}XXX@{}}
+        \rule{0.9\linewidth}{0.4pt} &
+        \rule{0.9\linewidth}{0.4pt} &
+        \rule{0.9\linewidth}{0.4pt} \\[5pt]
+
+        {\small Lehrperson, Datum} &
+        {\small Schüler 1, Datum} &
+        {\small Schüler 2, Datum}
+    \end{tabularx}
+}
+
+% =====================================================================
+% 5. Architecture diagram styles
+% =====================================================================
+\tikzset{
+    architecture/.style={>=Latex,font=\small},
+    component/.style={
+        draw=accent,
+        rounded corners=3pt,
+        fill=accent!5,
+        align=center,
+        minimum width=43mm,
+        minimum height=11mm
+    },
+    external/.style={component,draw=black!55,fill=black!3},
+    data/.style={->,thick,accent},
+    cmd/.style={->,thick,commandcolor},
+    compose boundary/.style={
+        draw=black!35,dashed,rounded corners=5pt,
+        inner xsep=5mm,inner ysep=5mm
+    }
+}
+
+% =====================================================================
+% 6. Document content
+% =====================================================================
+\begin{document}
+
+\documentHeader
+
+% --- Page 1: Project overview ----------------------------------------
+\field{Worum geht es?}
+Ein Arduino misst Temperatur und Luftfeuchtigkeit. Er schickt die Werte über WLAN an einen
+MQTT-Broker. Ein Python-Programm (Sensor-Processor) holt die Werte ab, berechnet einen
+Durchschnitt und prüft, ob es zu warm ist. Ist es zu warm, schickt es einen Befehl zurück an
+den Arduino: Die LEDs leuchten gelb oder rot, und bei Alarm piept der Buzzer.
+
+Ein zweites Python-Programm (Gateway) schickt alle Werte an eine Webseite. Dort sieht man
+die Temperatur live, ohne die Seite neu zu laden.
+
+Ist der Arduino nicht erreichbar, erzeugt der Sensor-Processor Testwerte. So läuft das
+System immer, auch ohne Hardware. Kommen wieder echte Werte, wechselt es automatisch zurück.
+
+Broker, Sensor-Processor und Gateway laufen in Docker und starten zusammen mit Docker Compose.
+
+\field{Was das System kann}
+\begin{enumerate}
+    \item Der Arduino misst Temperatur und Luftfeuchtigkeit und schickt die Werte per MQTT.
+    \item Der Arduino meldet, ob er online oder offline ist.
+    \item Der Sensor-Processor prüft die Werte und berechnet einen Durchschnitt der Temperatur.
+    \item Der Sensor-Processor erkennt drei Zustände: Normal, Warnung und Alarm.
+    \item Der Sensor-Processor schickt Befehle an den Arduino. Der Arduino schaltet damit LEDs und Buzzer.
+    \item Verliert der Arduino die Verbindung, schaltet er den Buzzer selbst aus.
+    \item Fällt der Arduino aus, erzeugt der Sensor-Processor Testwerte. Danach wechselt er automatisch zurück.
+    \item Die Webseite zeigt Werte, Zustand und Modus live an.
+    \item Alles startet mit einem Befehl: \texttt{docker compose up -d}.
+\end{enumerate}
+
+\field{Technologien}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+    \toprule
+    Arduino & MKR WiFi 1010 mit MKR IoT Carrier; Arduino-C++ \\
+    Broker & Eclipse Mosquitto (MQTT) \\
+    Sensor-Processor & Python 3, Paho MQTT \\
+    Gateway & Python 3, FastAPI, Paho MQTT \\
+    Webseite & HTML, CSS, JavaScript, WebSocket \\
+    Infrastruktur & Docker, Docker Compose, Git \\
+    \bottomrule
+\end{tabularx}
+
+Plan B für Rust: Läuft MQTT in Rust nach zwei Wochen noch nicht, wechseln wir auf C++. Das
+restliche System bleibt gleich.
+\newpage
+
+% --- Page 2: Architecture and communication ---------------------------
+
+\field{Aufbau}
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[architecture]
+        \node[external] (arduino) at (0,0)
+            {Arduino MKR WiFi 1010\\\footnotesize Sensoren / LEDs / Buzzer};
+        \node[component] (broker) at (0,-2.9)
+            {Container 1: Mosquitto\\\footnotesize MQTT-Broker};
+        \node[component] (processor) at (-3.7,-5.8)
+            {Container 3: Processor\\\footnotesize Python};
+        \node[component] (gateway) at (3.7,-5.8)
+            {Container 2: Gateway\\\footnotesize Python / FastAPI};
+        \node[external] (browser) at (3.7,-8.4)
+            {Webseite\\\footnotesize HTML / CSS / JS};
+        \begin{scope}[on background layer]
+            \node[compose boundary,fit=(broker)(processor)(gateway),label={[font=\scriptsize,anchor=north east,xshift=-2mm,yshift=-2mm]north east:Docker Compose}] {};
+        \end{scope}
+        \draw[data] ([xshift=-9mm]arduino.south)
+            -- node[pos=.30,left,font=\scriptsize,align=right]{Messwerte,\\Online-Status} ([xshift=-9mm]broker.north);
+        \draw[cmd] ([xshift=9mm]broker.north)
+            -- node[pos=.72,right,font=\scriptsize]{Befehle} ([xshift=9mm]arduino.south);
+        \draw[data] (broker.south west)
+            -- node[above left,font=\scriptsize]{Messwerte} ([xshift=-7mm]processor.north);
+        \draw[cmd] ([xshift=7mm]processor.north)
+            -- node[pos=.48,right=10pt,font=\scriptsize,align=left]{Ergebnisse,\\Befehle} ([xshift=-5mm]broker.south);
+        \draw[data] (broker.south east)
+            -- node[above right,font=\scriptsize]{Ergebnisse} (gateway.north);
+        \draw[data] (gateway.south)
+            -- node[pos=.75,right,font=\scriptsize]{WebSocket} (browser.north);
+    \end{tikzpicture}
+    \caption{Aufbau: Alle Nachrichten laufen über den Broker. Türkis = Messwerte, orange = Befehle.}
+\end{figure}
+
+\field{MQTT-Topics}
+{\small
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+    \toprule
+    \rowcolor{accent!9}\textbf{Topic} & \textbf{Sender} & \textbf{Empfänger} \\
+    \midrule
+    \mqtt{iot/raw/temperature} & Arduino & Sensor-Processor \\
+    \mqtt{iot/raw/humidity} & Arduino & Sensor-Processor \\
+    \mqtt{iot/device/arduino/status} & Arduino & Sensor-Processor, Gateway \\
+    \mqtt{iot/processed/temperature} & Sensor-Processor & Gateway \\
+    \mqtt{iot/processed/humidity} & Sensor-Processor & Gateway \\
+    \mqtt{iot/processed/status} & Sensor-Processor & Gateway \\
+    \mqtt{iot/system/mode} & Sensor-Processor & Gateway \\
+    \mqtt{iot/command/led} & Sensor-Processor & Arduino \\
+    \mqtt{iot/command/buzzer} & Sensor-Processor & Arduino \\
+    \bottomrule
+\end{tabularx}}
+
+Alle Nachrichten sind im JSON-Format und haben einen Zeitstempel. Das Feld \texttt{source}
+zeigt, ob ein Wert echt (live) oder ein Testwert (simulation) ist. Beispiel:
+\par\noindent\colorbox{black!5}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\ttfamily\detokenize{{"value":23.5, "average":23.2, "source":"live", "ts":1765108800000}}}}\par
+Fällt der Arduino plötzlich aus, meldet der Broker automatisch \verb|{"online":false}|. So
+merkt der Sensor-Processor den Ausfall sofort.
+\newpage
+
+% --- Page 3: Behaviour and operation ---------------------------------
+
+\field{LEDs und Buzzer}
+\begin{tabularx}{\linewidth}{@{}lXll@{}}
+    \toprule
+    \rowcolor{accent!9}\textbf{Zustand} & \textbf{Temperatur} & \textbf{LEDs} & \textbf{Buzzer} \\
+    \midrule
+    Normal & $T < \celsius{\warningThreshold}$ & \textcolor{statusgreen}{Grün} & Aus \\
+    Warnung & $\celsius{\warningThreshold}\leq T < \celsius{\alarmThreshold}$ & \textcolor{statusyellow}{Gelb} & Aus \\
+    Alarm & $T\geq \celsius{\alarmThreshold}$ & \textcolor{statusred}{Rot} & Ein \\
+    \bottomrule
+\end{tabularx}
+
+Die Grenzwerte kann man anpassen. Testwerte lösen nie einen echten Alarm am Arduino aus.
+
+\field{Wenn der Arduino ausfällt}
+\begin{itemize}
+    \item Kommen \offlineTimeout{} Sekunden lang keine gültigen Werte oder meldet der Broker «offline», wechselt der Sensor-Processor auf Testwerte. LEDs und Buzzer werden ausgeschaltet.
+    \item Kommen wieder echte Werte, wechselt er zurück. Test- und echte Werte werden nicht vermischt.
+    \item Verliert der Arduino die Verbindung, schaltet er den Buzzer selbst aus. So piept er nicht endlos.
+\end{itemize}
+
+\field{Betrieb}
+\begin{itemize}
+    \item Der Broker ist im Netzwerk erreichbar, damit sich der Arduino verbinden kann. Ein Passwort lassen wir bewusst weg.
+    \item Startet der Broker neu, verbinden sich die Programme automatisch wieder.
+    \item Das Gateway liefert auch die Webseite aus. Blockiert das WLAN die Verbindung, nutzen wir einen Handy-Hotspot.
+\end{itemize}
+
+\field{Mögliche Erweiterungen}
+Messwerte in einer Datenbank speichern, Verlauf als Diagramm anzeigen, LEDs und Buzzer über
+die Webseite steuern, Passwortschutz für den Broker, weitere Sensoren.
+
+\signatureBlock
+
+\end{document}

@@ -70,6 +70,8 @@
           throw new Error('Invalid services content');
         }
         container.replaceChildren(template.content);
+        const { initializeShowcases } = await import("./showcases.js");
+        initializeShowcases(container);
         initializePaymentCalculator();
         contentLoaded = true;
         dialog.setAttribute('aria-labelledby', 'services-title');

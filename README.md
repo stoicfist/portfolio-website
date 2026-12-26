@@ -97,3 +97,59 @@ For now, I'm prioritizing new features and content over restructuring the projec
 Services cards use native `details` elements. Processing and workflow choices use
 native radio groups with CSS-selected descriptions. Edit descriptions and starting
 prices directly in `services.html`; no JavaScript component initialization is needed.
+
+## Word-to-LaTeX document showcase
+
+The demonstration uses metadata-sanitized copies of the supplied PDFs, with neutral public filenames:
+
+```text
+assets/showcases/iot-sensor-monitoring/
+├── original.pdf
+├── converted.pdf
+├── main.tex
+└── previews/
+    ├── original-01.webp
+    ├── original-02.webp
+    ├── original-03.webp
+    ├── converted-01.webp
+    ├── converted-02.webp
+    └── converted-03.webp
+```
+
+Both PDFs contain three A4 pages. The original is a Word-document export produced
+by LibreOffice; the converted PDF was produced by pdfTeX. The DOCX is not published.
+Preview images preserve the full page and white background, with a 1800px long
+edge and WebP quality 88. To regenerate with installed Poppler and cwebp:
+
+```sh
+for version in original converted; do
+  for page in 1 2 3; do
+    pdftoppm -f "$page" -l "$page" -singlefile -scale-to 1800 -png \
+      "assets/showcases/iot-sensor-monitoring/$version.pdf" "/tmp/showcase-$version-$page"
+    cwebp -q 88 "/tmp/showcase-$version-$page.png" \
+      -o "assets/showcases/iot-sensor-monitoring/previews/$version-0$page.webp"
+  done
+done
+```
+
+`js/showcases.js` is imported after the Services fragment loads. It manages
+synchronized pages, native enlarged dialogs, and source loading/copying. Source
+text is fetched only on first expansion and inserted with `textContent`. Additional
+showcases can use their own `data-showcase` asset folder and `data-pages` count;
+use unique radio group names and accessible labels for each example.
+
+Include the entire asset directory and `js/showcases.js` in the existing static
+upload process. Serve PDFs as `application/pdf`, WebP as `image/webp`, source as
+UTF-8 text, and the JavaScript module with a JavaScript MIME type. Invalidate
+changed assets and Services resources in CloudFront when publishing. Clipboard
+copy requires a secure context (HTTPS or localhost) and browser permission; a
+manual selection/download fallback is displayed when access fails.
+
+Privacy audit: both public PDFs have been fully rewritten with qpdf after removing
+Info dictionaries, XMP references, original document IDs and the original document
+checksum. No incremental revision chain remains. All six pages render identically
+to the originals at a 1800px long edge; extracted text and embedded font bytes match.
+The source remains byte-identical. Unmodified originals remain in Downloads,
+outside this repository. See `SHOWCASE_PRIVACY_AUDIT.md` for remaining visible
+academic context and verification details. Do not copy unsanitized originals over
+the public PDFs when regenerating previews.

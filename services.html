@@ -102,7 +102,45 @@
     </section>
     <section>
         <h3>Document examples</h3>
-        <p class="service-panel">Examples coming later: Word to LaTeX — Before &amp; After, Academic Research Paper, and Technical Documentation.</p>
+        <article class="service-card document-showcase" data-showcase="assets/showcases/iot-sensor-monitoring" data-pages="3">
+            <h4>Word to LaTeX — Before &amp; After</h4>
+            <p>Technical documentation · IoT Sensor Monitoring</p>
+            <p>Demonstration project · Not a commercial customer reference</p>
+            <div class="skill-tags"><span>Document Conversion</span><span>Technical Documentation</span><span>LaTeX</span></div>
+            <fieldset class="showcase-switch"><legend class="services-sr-only">Document version</legend>
+                <label><input type="radio" name="iot-version" value="original" checked> Original</label>
+                <label><input type="radio" name="iot-version" value="converted"> LaTeX</label>
+            </fieldset>
+            <div class="showcase-previews">
+                <figure data-version="original"><figcaption>Original — Microsoft Word</figcaption>
+                    <button type="button" class="showcase-image" aria-label="Enlarge Original — Microsoft Word, page 1"><img src="assets/showcases/iot-sensor-monitoring/previews/original-01.webp" width="1273" height="1800" loading="lazy" alt="Original — Microsoft Word, page 1"></button>
+                </figure>
+                <figure data-version="converted"><figcaption>Converted — LaTeX</figcaption>
+                    <button type="button" class="showcase-image" aria-label="Enlarge Converted — LaTeX, page 1"><img src="assets/showcases/iot-sensor-monitoring/previews/converted-01.webp" width="1273" height="1800" loading="lazy" alt="Converted — LaTeX, page 1"></button>
+                </figure>
+            </div>
+            <nav class="showcase-navigation" aria-label="Document pages"><button type="button" data-previous disabled>Previous page</button><span data-page-status role="status">Page 1 of 3</span><button type="button" data-next>Next page</button></nav>
+            <h5>Key improvements</h5>
+            <ul class="showcase-improvements">
+                <li>Consistent typography, headings, spacing and accent colours</li>
+                <li>Technology table kept together on the first page</li>
+                <li>Structured headers and page numbering with total page count</li>
+                <li>Configurable, maintainable LaTeX source with reusable document elements</li>
+            </ul>
+            <details class="showcase-source"><summary>View LaTeX source</summary>
+                <p data-source-status role="status"></p>
+                <button type="button" data-source-retry hidden>Retry loading source</button>
+                <button type="button" data-source-copy disabled>Copy Source</button>
+                <pre tabindex="0" aria-label="Complete LaTeX source"><code></code></pre>
+            </details>
+            <div class="showcase-downloads">
+                <a href="assets/showcases/iot-sensor-monitoring/original.pdf" target="_blank" rel="noopener"><i class="bi bi-file-pdf" aria-hidden="true"></i> Original PDF <span class="services-sr-only">(opens in a new tab)</span></a>
+                <a href="assets/showcases/iot-sensor-monitoring/converted.pdf" target="_blank" rel="noopener"><i class="bi bi-file-pdf" aria-hidden="true"></i> LaTeX PDF <span class="services-sr-only">(opens in a new tab)</span></a>
+                <a href="assets/showcases/iot-sensor-monitoring/main.tex" download><i class="bi bi-file-code" aria-hidden="true"></i> Download LaTeX Source</a>
+            </div>
+            <dialog class="showcase-enlarged" aria-label="Enlarged document preview"><header><span data-enlarged-title></span><button type="button" data-enlarged-close autofocus>Close preview</button></header><img alt=""></dialog>
+        </article>
+        <p class="service-panel">Examples coming later: Academic Research Paper, and Technical Documentation.</p>
     </section>
     <section>
         <h3>Document Processing &amp; Privacy</h3>
