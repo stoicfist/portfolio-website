@@ -96,3 +96,21 @@ body.services-open { overflow: hidden; }
 #project-price { appearance: textfield; -moz-appearance: textfield; }
 #project-price::-webkit-inner-spin-button,
 #project-price::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+.service-environments, .service-setup-note { border-top: 1px solid #383838; padding-top: 16px; }
+.service-environments h5 { font-size: 16px; margin: 0 0 12px; }
+.service-environment-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: 8px; }
+.service-environment { min-width: 0; padding: 12px; background: #181818; border-radius: 8px; }
+.service-environment h6 { font-size: 15px; margin: 0 0 8px; }
+.service-environment ul { list-style: none; padding: 0; margin: 0; }
+.service-environment li { font-size: 13px; overflow-wrap: anywhere; }
+.service-policy { text-align: left; }
+.service-policy h3, .service-policy h4 { color: #eee; }
+
+.service-policy .service-card + .service-card { margin-top: 20px; }
+#services-dialog .service-policy h4 { display: flex; align-items: baseline; gap: 10px; margin-top: 0; }
+.service-policy h4 .bi { flex-shrink: 0; }
+.service-card .service-policy-restrictions { list-style: none; padding: 20px 0 0; margin: 22px 0 16px; border-top: 1px solid #383838; }
+.service-policy-restrictions li { display: flex; align-items: baseline; gap: 10px; }
+.service-policy-restrictions .bi { flex-shrink: 0; }
+.service-policy-placeholder { font-size: 14px; }
