@@ -95,8 +95,22 @@ For now, I'm prioritizing new features and content over restructuring the projec
 ⭐ If you like this project, feel free to leave a star!
 
 Services cards use native `details` elements. Processing and workflow choices use
-native radio groups with CSS-selected descriptions. Edit descriptions and starting
-prices directly in `services.html`; no JavaScript component initialization is needed.
+native radio groups with CSS-selected descriptions. Edit service descriptions in
+`services.html`. Starting prices are configured independently for CHF and EUR in
+`startingPrices` in `js/services.js`; keep the initial CHF markup in `services.html`
+in sync when changing CHF prices. Confirmed prices are CHF 19/39/49/59 and
+EUR 22/45/55/69 for typesetting, conversion, templates and setup respectively.
+
+CHF is the default. Both native currency selectors update service prices,
+calculator labels, validation text and milestone totals together. The illustrative
+numeric amount is retained when changing currency; no exchange-rate conversion,
+live rate lookup, storage or transmission is performed. Percentages remain
+centrally configured as 30/40/30, with the final milestone taking the rounding
+remainder. Pricing initializes once after the Services fragment loads.
+
+Cash, CHF/EUR bank transfers and international PayPal payments are informational
+payment methods only. Details are provided with the individual quote; there is no
+checkout, payment integration or additional backend.
 
 ## Word-to-LaTeX document showcase
 

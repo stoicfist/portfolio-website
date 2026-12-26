@@ -6,6 +6,12 @@
   let contentLoaded = false;
   let loadingPromise = null;
 
+  // Independently agreed starting prices; no exchange-rate conversion.
+  const startingPrices = {
+    CHF: { typesetting: 19, conversion: 39, templates: 49, setup: 59 },
+    EUR: { typesetting: 22, conversion: 45, templates: 55, setup: 69 }
+  };
+
   // Percentages must total 100; the final milestone absorbs rounding in cents.
   const milestonePercentages = [30, 40, 30];
 
@@ -19,12 +25,13 @@
     });
   }
 
-  function initializePaymentCalculator() {
+  function initializePricing() {
+    let currency = 'CHF';
     const input = container.querySelector('#project-price');
     const amounts = [...container.querySelectorAll('[data-payment-amount]')];
     const total = container.querySelector('#payment-total');
     const error = container.querySelector('#payment-error');
-    const money = cents => `CHF ${(cents / 100).toFixed(2)}`;
+    const money = cents => `${currency} ${(cents / 100).toFixed(2)}`;
     container.querySelectorAll('[data-payment-percent]').forEach((label, index) => {
       label.textContent = `${milestonePercentages[index]}%`;
     });
@@ -42,8 +49,29 @@
       });
       total.textContent = valid ? money(cents) : '—';
     }
+    function updateCurrency(nextCurrency) {
+      if (!startingPrices[nextCurrency]) return;
+      currency = nextCurrency;
+      container.querySelectorAll('[data-currency-select]').forEach(select => {
+        select.value = currency;
+      });
+      container.querySelectorAll('[data-service-price]').forEach(label => {
+        const price = startingPrices[currency][label.dataset.servicePrice];
+        label.textContent = `From ${currency} ${Number.isInteger(price) ? price : price.toFixed(2)}`;
+      });
+      container.querySelectorAll('[data-currency-label]').forEach(label => {
+        label.textContent = currency;
+      });
+      updatePayments();
+    }
+    container.querySelectorAll('[data-currency-select]').forEach(select => {
+      [...select.options].forEach(option => {
+        option.disabled = !startingPrices[option.value];
+      });
+      select.addEventListener('change', () => updateCurrency(select.value));
+    });
     input.addEventListener('input', updatePayments);
-    updatePayments();
+    updateCurrency(currency);
   }
 
   function showLoadingState() {
@@ -72,7 +100,7 @@
         container.replaceChildren(template.content);
         const { initializeShowcases } = await import("./showcases.js");
         initializeShowcases(container);
-        initializePaymentCalculator();
+        initializePricing();
         contentLoaded = true;
         dialog.setAttribute('aria-labelledby', 'services-title');
       } catch {

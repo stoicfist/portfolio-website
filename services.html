@@ -4,15 +4,24 @@
         <h2 id="services-title">Services &amp; Products</h2>
         <p>Independent technical services for students, researchers, professionals and small businesses.</p>
         <p class="services-accent">Fixed pricing. Full source files. No subscriptions for individual service orders.</p>
+        <a class="service-contact services-primary-contact" href="mailto:peter.ngo@hispeed.ch?subject=Service%20inquiry"><i class="bi bi-envelope" aria-hidden="true"></i> Request a quote</a>
     </header>
     <section>
-        <h3>Services</h3>
+        <div class="services-section-heading">
+            <h3>Services</h3>
+            <label class="services-currency-control" for="service-currency">Currency
+                <select id="service-currency" data-currency-select>
+                    <option value="CHF" selected>CHF</option>
+                    <option value="EUR">EUR</option>
+                </select>
+            </label>
+        </div>
         <div class="services-grid">
             <article class="service-card">
                 <i class="bi bi-file-text" aria-hidden="true"></i>
                 <h4>LaTeX & Typesetting</h4>
                 <p>Technical document formatting and LaTeX support.</p>
-                <p class="services-price">From CHF 19</p>
+                <p class="services-price" data-service-price="typesetting">From CHF 19</p>
                 <details>
                     <summary>Service details</summary>
                     <ul>
@@ -27,7 +36,7 @@
                 <i class="bi bi-files" aria-hidden="true"></i>
                 <h4>Document Conversion</h4>
                 <p>Transform existing documents into structured LaTeX source code.</p>
-                <p class="services-price">From CHF 39</p>
+                <p class="services-price" data-service-price="conversion">From CHF 39</p>
                 <details>
                     <summary>Service details</summary>
                     <ul>
@@ -42,7 +51,7 @@
                 <i class="bi bi-layout-text-window" aria-hidden="true"></i>
                 <h4>Custom Latex Templates</h4>
                 <p>Reusable templates tailored to your requirements.</p>
-                <p class="services-price">From CHF 49</p>
+                <p class="services-price" data-service-price="templates">From CHF 49</p>
                 <details>
                     <summary>Service details</summary>
                     <ul>
@@ -57,7 +66,7 @@
                 <i class="bi bi-gear" aria-hidden="true"></i>
                 <h4>LaTeX Setup &amp; Automation</h4>
                 <p>Custom LaTeX environments, configurable document structures and reproducible build workflows.</p>
-                <p class="services-price">From CHF 59</p>
+                <p class="services-price" data-service-price="setup">From CHF 59</p>
                 <details>
                     <summary>Service details</summary>
                     <ul>
@@ -99,6 +108,7 @@
             </article>
         </div>
         <p>Final prices depend on project scope, complexity and processing requirements.</p>
+        <p class="services-essential-note">Processing methods and data handling are agreed before work begins. External AI processing requires your prior approval.</p>
     </section>
     <section>
         <h3>Document examples</h3>
@@ -140,178 +150,242 @@
             </div>
             <dialog class="showcase-enlarged" aria-label="Enlarged document preview"><header><span data-enlarged-title></span><button type="button" data-enlarged-close autofocus>Close preview</button></header><img alt=""></dialog>
         </article>
-        <p class="service-panel">Examples coming later: Academic Research Paper, and Technical Documentation.</p>
-    </section>
-    <section>
-        <h3>Document Processing &amp; Privacy</h3>
-        <p>Choose how your documents are processed.</p>
-        <fieldset class="service-options service-choice">
-            <legend class="services-sr-only">Processing method</legend>
-            <input class="services-sr-only" type="radio" name="processing" id="processing-0" aria-describedby="processing-description-0" checked>
-            <label for="processing-0"><i class="bi bi-cloud" aria-hidden="true"></i>Cloud AI-Assisted</label>
-            <input class="services-sr-only" type="radio" name="processing" id="processing-1" aria-describedby="processing-description-1">
-            <label for="processing-1"><i class="bi bi-hdd-stack" aria-hidden="true"></i>Local AI-Assisted</label>
-            <input class="services-sr-only" type="radio" name="processing" id="processing-2" aria-describedby="processing-description-2">
-            <label for="processing-2"><i class="bi bi-shield-check" aria-hidden="true"></i>Manual Processing</label>
-            <div class="service-panel service-choice-panel" id="processing-description-0">
-                <h4>Cloud AI-Assisted</h4>
-                <p>Processing supported by external AI providers, subject to prior customer approval.</p>
-            </div>
-            <div class="service-panel service-choice-panel" id="processing-description-1">
-                <h4>Local AI-Assisted</h4>
-                <p>AI-assisted processing on privately controlled infrastructure without external AI services, subject to availability.</p>
-            </div>
-            <div class="service-panel service-choice-panel" id="processing-description-2">
-                <h4>Manual Processing</h4>
-                <p>Traditional document engineering without generative AI processing.</p>
-            </div>
-        </fieldset>
-        <p>The processing method, external providers where applicable, data handling requirements and final price are agreed individually before work begins.</p>
-    </section>
-    <section>
-        <h3>Why choose my services?</h3>
-        <div class="services-grid services-benefits">
-            <div>
-                <i class="bi bi-receipt" aria-hidden="true"></i>
-                <div>
-                    <h4>Fixed Pricing</h4>
-                    <p>Agreed before work begins.</p>
-                </div>
-            </div>
-            <div>
-                <i class="bi bi-shield-check" aria-hidden="true"></i>
-                <div>
-                    <h4>Privacy Options</h4>
-                    <p>Choose your preferred processing method.</p>
-                </div>
-            </div>
-            <div>
-                <i class="bi bi-code-slash" aria-hidden="true"></i>
-                <div>
-                    <h4>Full Source Files</h4>
-                    <p>Keep your editable source documents.</p>
-                </div>
-            </div>
-            <div>
-                <i class="bi bi-unlock" aria-hidden="true"></i>
-                <div>
-                    <h4>No Vendor Lock-in</h4>
-                    <p>Maintain control over your deliverables.</p>
-                </div>
-            </div>
-            <div>
-                <i class="bi bi-person-check" aria-hidden="true"></i>
-                <div>
-                    <h4>Human Review</h4>
-                    <p>Personally reviewed deliverables.</p>
-                </div>
-            </div>
-            <div>
-                <i class="bi bi-translate" aria-hidden="true"></i>
-                <div>
-                    <h4>Multilingual Support</h4>
-                    <p>Communicate in your preferred language.</p>
-                    <ul class="service-languages" aria-label="Customer communication languages">
-                        <li lang="de"><span aria-hidden="true">🇩🇪</span> Deutsch</li>
-                        <li lang="en"><span aria-hidden="true">🇬🇧</span> English</li>
-                        <li lang="fr"><span aria-hidden="true">🇫🇷</span> Français</li>
-                        <li lang="vi"><span aria-hidden="true">🇻🇳</span> Tiếng Việt</li>
-                    </ul>
-                </div>
-            </div>
-            <div>
-                <i class="bi bi-wallet2" aria-hidden="true"></i>
-                <div><h4>Flexible Payments</h4><p>Milestone-based payments for larger projects.</p></div>
-            </div>
-            <div>
-                <i class="bi bi-diagram-2" aria-hidden="true"></i>
-                <div><h4>Iterative Delivery</h4><p>Review progress and provide feedback throughout development.</p></div>
-            </div>
-        </div>
-    </section>
-    <section>
-        <h3>How it works</h3>
-        <fieldset class="service-options service-choice service-steps">
-            <legend class="services-sr-only">Project workflow</legend>
-            <input class="services-sr-only" type="radio" name="workflow" id="workflow-0" aria-describedby="workflow-description-0" checked>
-            <label for="workflow-0"><i class="bi bi-envelope" aria-hidden="true"></i>Request</label>
-            <input class="services-sr-only" type="radio" name="workflow" id="workflow-1" aria-describedby="workflow-description-1">
-            <label for="workflow-1"><i class="bi bi-receipt" aria-hidden="true"></i>Quote</label>
-            <input class="services-sr-only" type="radio" name="workflow" id="workflow-2" aria-describedby="workflow-description-2">
-            <label for="workflow-2"><i class="bi bi-code-slash" aria-hidden="true"></i>Execution</label>
-            <input class="services-sr-only" type="radio" name="workflow" id="workflow-3" aria-describedby="workflow-description-3">
-            <label for="workflow-3"><i class="bi bi-check-circle" aria-hidden="true"></i>Delivery</label>
-            <div class="service-panel service-choice-panel" id="workflow-description-0">
-                <h4>Request</h4>
-                <p>Describe your requirements, deadline and privacy preferences.</p>
-            </div>
-            <div class="service-panel service-choice-panel" id="workflow-description-1">
-                <h4>Quote</h4>
-                <p>Receive an individual fixed-price offer before work begins.</p>
-            </div>
-            <div class="service-panel service-choice-panel" id="workflow-description-2">
-                <h4>Execution</h4>
-                <p>The project is completed according to the agreed requirements.</p>
-            </div>
-            <div class="service-panel service-choice-panel" id="workflow-description-3">
-                <h4>Delivery</h4>
-                <p>Receive your deliverables, source files and invoice.</p>
-            </div>
-        </fieldset>
-    </section>
-    <section class="service-panel service-payments" aria-labelledby="payments-title">
-        <h3 id="payments-title"><i class="bi bi-wallet2" aria-hidden="true"></i> Flexible Payment Options</h3>
-        <p>Larger projects can be divided into agreed milestones, allowing you to review progress and spread payments throughout the project.</p>
-        <div class="payment-calculator">
-            <label for="project-price">Illustrative project price (CHF)</label>
-            <input id="project-price" type="number" min="0" max="1000000000" step="0.01" value="600" inputmode="decimal" aria-describedby="payment-error payment-disclaimer">
-            <p id="payment-error" role="status" hidden>Enter a price from CHF 0 to CHF 1,000,000,000 with up to two decimal places.</p>
-            <div class="payment-distribution" aria-hidden="true"><span></span><span></span><span></span></div>
-            <div class="payment-results" aria-live="polite" aria-atomic="true">
-                <ol class="payment-milestones">
-                    <li><div><h4>Project Kickoff</h4><p>Requirements and project planning.</p></div><div class="payment-figures"><span data-payment-amount>CHF 180.00</span><span data-payment-percent>30%</span></div></li>
-                    <li><div><h4>Development &amp; Review</h4><p>Intermediate deliverables and customer feedback.</p></div><div class="payment-figures"><span data-payment-amount>CHF 240.00</span><span data-payment-percent>40%</span></div></li>
-                    <li><div><h4>Final Delivery</h4><p>Final approval and source file handover.</p></div><div class="payment-figures"><span data-payment-amount>CHF 180.00</span><span data-payment-percent>30%</span></div></li>
-                </ol>
-                <div class="payment-total"><strong>Total fixed price</strong><span id="payment-total">CHF 600.00</span></div>
-            </div>
-        </div>
-        <p>No additional instalment fees. Payment schedule agreed before work begins.</p>
-        <p id="payment-disclaimer" class="payment-disclaimer">This calculator is illustrative. Actual milestones, payment schedules and project prices are agreed individually before work begins.</p>
-    </section>
-    <section>
-        <h3>Products</h3>
-        <article class="service-card">
-            <span class="service-status">In development</span><i class="bi bi-layers" aria-hidden="true"></i>
-            <h4>Academic Document Platform</h4>
-            <p>Configuration-driven academic document generation with customizable institutional formatting profiles.</p>
-            <div class="skill-tags">
-            <span>Ruby on Rails</span><span>LaTeX</span><span>Document as Code</span></div>
-        </article>
     </section>
     <section class="service-panel">
         <h3>Have a project in mind?</h3>
         <p>Get in touch for a non-binding, individual quote.</p>
         <a class="service-contact" href="mailto:peter.ngo@hispeed.ch?subject=Service%20inquiry">Email me about your project ↗</a>
-        <p>Bank transfer or cash · Based in Switzerland · Individual fixed-price quotes</p>
+        <p>Cash, bank transfer or PayPal · Based in Switzerland · Individual fixed-price quotes</p>
     </section>
-    <section class="service-policy" aria-labelledby="service-terms-title">
-        <h3 id="service-terms-title">Privacy &amp; Service Terms</h3>
-        <article class="service-card">
-            <h4><i class="bi bi-journal-check" aria-hidden="true"></i> Academic Integrity &amp; Responsible Use</h4>
-            <p>Academic services are limited to technical assistance, document formatting, typesetting, template development, document conversion and LaTeX environment configuration.</p>
-            <ul class="service-policy-restrictions">
-                <li><i class="bi bi-check" aria-hidden="true"></i> No academic ghostwriting</li>
-                <li><i class="bi bi-check" aria-hidden="true"></i> No fabrication of research results</li>
-                <li><i class="bi bi-check" aria-hidden="true"></i> No completion of assessed academic work on behalf of clients</li>
-            </ul>
-            <p>Clients retain responsibility for their academic content and compliance with institutional regulations.</p>
-        </article>
-        <article class="service-card">
-            <h4><i class="bi bi-shield-check" aria-hidden="true"></i> Privacy &amp; Data Handling</h4>
-            <p>Processing methods and data handling requirements are agreed individually before work begins.</p>
-            <p class="service-policy-placeholder">Detailed privacy information and service terms will be available before the public launch.</p>
-        </article>
+    <section class="services-more" aria-labelledby="services-more-title">
+        <h3 id="services-more-title">Want to know more?</h3>
+        <details class="services-disclosure" id="services-benefits-panel">
+            <summary>
+                <i class="bi bi-stars" aria-hidden="true"></i>
+                <span><strong id="services-benefits-title">Why choose my services?</strong><span class="services-disclosure-subtitle">See what you receive beyond the finished document.</span></span>
+            </summary>
+            <div class="services-disclosure-body">
+                <section>
+                    <div class="services-grid services-benefits">
+                        <div>
+                            <i class="bi bi-receipt" aria-hidden="true"></i>
+                            <div>
+                                <h4>Fixed Pricing</h4>
+                                <p>Agreed before work begins.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <i class="bi bi-shield-check" aria-hidden="true"></i>
+                            <div>
+                                <h4>Privacy Options</h4>
+                                <p>Choose your preferred processing method.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <i class="bi bi-code-slash" aria-hidden="true"></i>
+                            <div>
+                                <h4>Full Source Files</h4>
+                                <p>Keep your editable source documents.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <i class="bi bi-unlock" aria-hidden="true"></i>
+                            <div>
+                                <h4>No Vendor Lock-in</h4>
+                                <p>Maintain control over your deliverables.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <i class="bi bi-person-check" aria-hidden="true"></i>
+                            <div>
+                                <h4>Human Review</h4>
+                                <p>Personally reviewed deliverables.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <i class="bi bi-translate" aria-hidden="true"></i>
+                            <div>
+                                <h4>Multilingual Support</h4>
+                                <p>Communicate in your preferred language.</p>
+                                <ul class="service-languages" aria-label="Customer communication languages">
+                                    <li lang="de"><span aria-hidden="true">🇩🇪</span> Deutsch</li>
+                                    <li lang="en"><span aria-hidden="true">🇬🇧</span> English</li>
+                                    <li lang="fr"><span aria-hidden="true">🇫🇷</span> Français</li>
+                                    <li lang="vi"><span aria-hidden="true">🇻🇳</span> Tiếng Việt</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div>
+                            <i class="bi bi-wallet2" aria-hidden="true"></i>
+                            <div><h4>Flexible Payments</h4><p>Milestone-based payments for larger projects.</p></div>
+                        </div>
+                        <div>
+                            <i class="bi bi-diagram-2" aria-hidden="true"></i>
+                            <div><h4>Iterative Delivery</h4><p>Review progress and provide feedback throughout development.</p></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </details>
+        <details class="services-disclosure" id="services-details-panel">
+            <summary>
+                <i class="bi bi-sliders" aria-hidden="true"></i>
+                <span><strong id="services-details-title">Service details</strong><span class="services-disclosure-subtitle">Choose the document-processing approach that suits your needs.</span></span>
+            </summary>
+            <div class="services-disclosure-body">
+                <section>
+                    <h3>Document Processing &amp; Privacy</h3>
+                    <p>Choose how your documents are processed.</p>
+                    <fieldset class="service-options service-choice">
+                        <legend class="services-sr-only">Processing method</legend>
+                        <input class="services-sr-only" type="radio" name="processing" id="processing-0" aria-describedby="processing-description-0" checked>
+                        <label for="processing-0"><i class="bi bi-cloud" aria-hidden="true"></i>Cloud AI-Assisted</label>
+                        <input class="services-sr-only" type="radio" name="processing" id="processing-1" aria-describedby="processing-description-1">
+                        <label for="processing-1"><i class="bi bi-hdd-stack" aria-hidden="true"></i>Local AI-Assisted</label>
+                        <input class="services-sr-only" type="radio" name="processing" id="processing-2" aria-describedby="processing-description-2">
+                        <label for="processing-2"><i class="bi bi-shield-check" aria-hidden="true"></i>Manual Processing</label>
+                        <div class="service-panel service-choice-panel" id="processing-description-0">
+                            <h4>Cloud AI-Assisted</h4>
+                            <p>Processing supported by external AI providers, subject to prior customer approval.</p>
+                        </div>
+                        <div class="service-panel service-choice-panel" id="processing-description-1">
+                            <h4>Local AI-Assisted</h4>
+                            <p>AI-assisted processing on privately controlled infrastructure without external AI services, subject to availability.</p>
+                        </div>
+                        <div class="service-panel service-choice-panel" id="processing-description-2">
+                            <h4>Manual Processing</h4>
+                            <p>Traditional document engineering without generative AI processing.</p>
+                        </div>
+                    </fieldset>
+                    <p>The processing method, external providers where applicable, data handling requirements and final price are agreed individually before work begins.</p>
+                </section>
+            </div>
+        </details>
+        <details class="services-disclosure" id="services-workflow-panel">
+            <summary>
+                <i class="bi bi-signpost" aria-hidden="true"></i>
+                <span><strong id="services-workflow-title">How it works</strong><span class="services-disclosure-subtitle">Know what to expect, from your first message to delivery.</span></span>
+            </summary>
+            <div class="services-disclosure-body">
+                <section>
+                    <fieldset class="service-options service-choice service-steps">
+                        <legend class="services-sr-only">Project workflow</legend>
+                        <input class="services-sr-only" type="radio" name="workflow" id="workflow-0" aria-describedby="workflow-description-0" checked>
+                        <label for="workflow-0"><i class="bi bi-envelope" aria-hidden="true"></i>Request</label>
+                        <input class="services-sr-only" type="radio" name="workflow" id="workflow-1" aria-describedby="workflow-description-1">
+                        <label for="workflow-1"><i class="bi bi-receipt" aria-hidden="true"></i>Quote</label>
+                        <input class="services-sr-only" type="radio" name="workflow" id="workflow-2" aria-describedby="workflow-description-2">
+                        <label for="workflow-2"><i class="bi bi-code-slash" aria-hidden="true"></i>Execution</label>
+                        <input class="services-sr-only" type="radio" name="workflow" id="workflow-3" aria-describedby="workflow-description-3">
+                        <label for="workflow-3"><i class="bi bi-check-circle" aria-hidden="true"></i>Delivery</label>
+                        <div class="service-panel service-choice-panel" id="workflow-description-0">
+                            <h4>Request</h4>
+                            <p>Describe your requirements, deadline and privacy preferences.</p>
+                        </div>
+                        <div class="service-panel service-choice-panel" id="workflow-description-1">
+                            <h4>Quote</h4>
+                            <p>Receive an individual fixed-price offer before work begins.</p>
+                        </div>
+                        <div class="service-panel service-choice-panel" id="workflow-description-2">
+                            <h4>Execution</h4>
+                            <p>The project is completed according to the agreed requirements.</p>
+                        </div>
+                        <div class="service-panel service-choice-panel" id="workflow-description-3">
+                            <h4>Delivery</h4>
+                            <p>Receive your deliverables, source files and invoice.</p>
+                        </div>
+                    </fieldset>
+                </section>
+            </div>
+        </details>
+        <details class="services-disclosure" id="services-pricing-panel">
+            <summary>
+                <i class="bi bi-wallet2" aria-hidden="true"></i>
+                <span><strong id="payments-title">Pricing &amp; payment options</strong><span class="services-disclosure-subtitle">Explore fixed quotes and flexible payment options.</span></span>
+            </summary>
+            <div class="services-disclosure-body">
+                <section class="service-payments" aria-labelledby="payments-title">
+                    <div class="payment-methods" aria-labelledby="payment-methods-title">
+                        <h4 id="payment-methods-title">Accepted payment methods</h4>
+                        <ul class="payment-method-grid">
+                            <li><i class="bi bi-cash" aria-hidden="true"></i><strong>Cash</strong><span>In-person payments</span></li>
+                            <li><i class="bi bi-bank" aria-hidden="true"></i><strong>Bank Transfer</strong><span>CHF and EUR</span></li>
+                            <li><i class="bi bi-paypal" aria-hidden="true"></i><strong>PayPal</strong><span>International payments</span></li>
+                        </ul>
+                        <p>Payment details are provided with your individual quote.</p>
+                    </div>
+                    <div class="payment-calculator">
+                        <div class="services-section-heading">
+                            <h4>Milestone payments</h4>
+                            <label class="services-currency-control" for="payment-currency">Currency
+                                <select id="payment-currency" data-currency-select>
+                                    <option value="CHF" selected>CHF</option>
+                                    <option value="EUR">EUR</option>
+                                </select>
+                            </label>
+                        </div>
+                        <p>Larger projects can be divided into agreed milestones, allowing you to review progress and spread payments throughout the project.</p>
+                        <label for="project-price">Illustrative project price (<span data-currency-label>CHF</span>)</label>
+                        <input id="project-price" type="number" min="0" max="1000000000" step="0.01" value="600" inputmode="decimal" aria-describedby="payment-error payment-disclaimer payment-currency-note">
+                        <p id="payment-error" role="status" hidden>Enter a price from <span data-currency-label>CHF</span> 0 to <span data-currency-label>CHF</span> 1,000,000,000 with up to two decimal places.</p>
+                        <div class="payment-distribution" aria-hidden="true"><span></span><span></span><span></span></div>
+                        <div class="payment-results" aria-live="polite" aria-atomic="true">
+                            <ol class="payment-milestones">
+                                <li><div><h4>Project Kickoff</h4><p>Requirements and project planning.</p></div><div class="payment-figures"><span data-payment-amount>CHF 180.00</span><span data-payment-percent>30%</span></div></li>
+                                <li><div><h4>Development &amp; Review</h4><p>Intermediate deliverables and customer feedback.</p></div><div class="payment-figures"><span data-payment-amount>CHF 240.00</span><span data-payment-percent>40%</span></div></li>
+                                <li><div><h4>Final Delivery</h4><p>Final approval and source file handover.</p></div><div class="payment-figures"><span data-payment-amount>CHF 180.00</span><span data-payment-percent>30%</span></div></li>
+                            </ol>
+                            <div class="payment-total"><strong>Total fixed price</strong><span id="payment-total">CHF 600.00</span></div>
+                        </div>
+                    </div>
+                    <p id="payment-currency-note" class="payment-disclaimer">Enter the project price in your selected currency. Changing currency does not apply an exchange rate.</p>
+                    <p>No additional instalment fees. Payment schedule agreed before work begins.</p>
+                    <p id="payment-disclaimer" class="payment-disclaimer">This calculator is illustrative. Actual milestones, payment schedules and project prices are agreed individually before work begins.</p>
+                </section>
+            </div>
+        </details>
+        <details class="services-disclosure" id="services-products-panel">
+            <summary>
+                <i class="bi bi-layers" aria-hidden="true"></i>
+                <span><strong id="services-products-title">Products in development</strong><span class="services-disclosure-subtitle">Take a look at tools being built for future projects.</span></span>
+            </summary>
+            <div class="services-disclosure-body">
+                <section>
+                    <article class="service-card">
+                        <span class="service-status">In development</span><i class="bi bi-layers" aria-hidden="true"></i>
+                        <h4>Academic Document Platform</h4>
+                        <p>Configuration-driven academic document generation with customizable institutional formatting profiles.</p>
+                        <div class="skill-tags">
+                        <span>Ruby on Rails</span><span>LaTeX</span><span>Document as Code</span></div>
+                    </article>
+                </section>
+            </div>
+        </details>
+        <details class="services-disclosure" id="services-privacy-panel">
+            <summary>
+                <i class="bi bi-shield-check" aria-hidden="true"></i>
+                <span><strong id="service-terms-title">Privacy &amp; Service Terms</strong><span class="services-disclosure-subtitle">Understand how your documents and academic work are handled.</span></span>
+            </summary>
+            <div class="services-disclosure-body">
+                <section class="service-policy" aria-labelledby="service-terms-title">
+                    <article class="service-card">
+                        <h4><i class="bi bi-journal-check" aria-hidden="true"></i> Academic Integrity &amp; Responsible Use</h4>
+                        <p>Academic services are limited to technical assistance, document formatting, typesetting, template development, document conversion and LaTeX environment configuration.</p>
+                        <ul class="service-policy-restrictions">
+                            <li><i class="bi bi-check" aria-hidden="true"></i> No academic ghostwriting</li>
+                            <li><i class="bi bi-check" aria-hidden="true"></i> No fabrication of research results</li>
+                            <li><i class="bi bi-check" aria-hidden="true"></i> No completion of assessed academic work on behalf of clients</li>
+                        </ul>
+                        <p>Clients retain responsibility for their academic content and compliance with institutional regulations.</p>
+                    </article>
+                    <article class="service-card">
+                        <h4><i class="bi bi-shield-check" aria-hidden="true"></i> Privacy &amp; Data Handling</h4>
+                        <p>Processing methods and data handling requirements are agreed individually before work begins.</p>
+                        <p class="service-policy-placeholder">Detailed privacy information and service terms will be available before the public launch.</p>
+                    </article>
+                </section>
+            </div>
+        </details>
     </section>
     <footer>
         <p>© Peter Ngo · Independent Technical Services</p>

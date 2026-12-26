@@ -142,3 +142,51 @@ body.services-open { overflow: hidden; }
   .showcase-previews { grid-template-columns: 1fr; }
   [data-selected=original] [data-version=converted], [data-selected=converted] [data-version=original] { display: none; }
 }
+
+.services-primary-contact { display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box; min-height: 44px; margin-top: 10px; padding: 12px 20px; }
+.services-essential-note { font-size: 14px; }
+.services-disclosure { min-width: 0; margin-top: 10px; border: 1px solid #333; border-radius: 14px; background: #1a1a1a; }
+.services-disclosure > summary { display: grid; grid-template-columns: 22px minmax(0, 1fr) 18px; align-items: start; gap: 12px; padding: 18px 20px; border-radius: 14px; cursor: pointer; list-style: none; }
+.services-disclosure > summary::-webkit-details-marker { display: none; }
+.services-disclosure > summary::after { content: '+'; color: var(--accent); text-align: center; font-size: 20px; line-height: 1.2; }
+.services-disclosure[open] > summary::after { content: '−'; }
+.services-disclosure > summary:hover { background: #242027; }
+.services-disclosure > summary > .bi { font-size: 20px; }
+.services-disclosure > summary strong { display: block; font-size: 18px; line-height: 1.4; }
+.services-disclosure-subtitle { display: block; margin-top: 4px; color: #aaa; font-size: 14px; line-height: 1.5; }
+.services-disclosure-body { padding: 0 20px 20px; }
+.services-disclosure-body > section { margin-top: 0; padding-top: 18px; border-top: 1px solid #333; }
+@media (max-width: 600px) {
+  .services-disclosure > summary { gap: 10px; padding: 16px; }
+  .services-disclosure-body { padding: 0 16px 16px; }
+}
+
+.services-section-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+#services-dialog .services-section-heading h3, #services-dialog .services-section-heading h4 { margin: 0; }
+.services-currency-control { display: inline-flex; align-items: center; gap: 8px; color: #bbb; font-size: 14px; }
+.services-currency-control select { min-height: 44px; padding: 8px 12px; border: 1px solid #665576; border-radius: 8px; background: #252129; color: #eee; color-scheme: dark; font: inherit; cursor: pointer; }
+.payment-method-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; list-style: none; margin: 16px 0; padding: 0; }
+.payment-method-grid li { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 10px; border: 1px solid #383838; border-radius: 10px; text-align: center; }
+.payment-method-grid .bi { font-size: 24px; }
+.payment-method-grid span { color: #bbb; font-size: 14px; line-height: 1.5; }
+@media (max-width: 430px) {
+  .payment-method-grid { grid-template-columns: 1fr; }
+  .payment-method-grid li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 4px 12px; padding: 12px; text-align: left; }
+  .payment-method-grid .bi { grid-row: 1 / 3; }
+  .payment-method-grid strong, .payment-method-grid span { grid-column: 2; }
+}
+
+/* Use native scrollbar sizing to retain touch targets and avoid layout shifts. */
+#services-dialog, #services-dialog .showcase-enlarged, #services-dialog .showcase-source pre {
+  scrollbar-color: #737373 #242424;
+}
+#services-dialog:hover, #services-dialog .showcase-enlarged:hover, #services-dialog .showcase-source pre:hover {
+  scrollbar-color: #8a8a8a #242424;
+}
+#services-dialog::-webkit-scrollbar-track, #services-dialog .showcase-enlarged::-webkit-scrollbar-track, #services-dialog .showcase-source pre::-webkit-scrollbar-track { background: #242424; }
+#services-dialog::-webkit-scrollbar-thumb, #services-dialog .showcase-enlarged::-webkit-scrollbar-thumb, #services-dialog .showcase-source pre::-webkit-scrollbar-thumb { background: #737373; border-radius: 8px; }
+#services-dialog::-webkit-scrollbar-thumb:hover, #services-dialog .showcase-enlarged::-webkit-scrollbar-thumb:hover, #services-dialog .showcase-source pre::-webkit-scrollbar-thumb:hover { background: #8a8a8a; }
+#services-dialog::-webkit-scrollbar-corner, #services-dialog .showcase-enlarged::-webkit-scrollbar-corner, #services-dialog .showcase-source pre::-webkit-scrollbar-corner { background: #242424; }
+@media (forced-colors: active) {
+  #services-dialog, #services-dialog .showcase-enlarged, #services-dialog .showcase-source pre { scrollbar-color: auto; }
+}
