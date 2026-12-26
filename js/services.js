@@ -6,6 +6,46 @@
   let contentLoaded = false;
   let loadingPromise = null;
 
+  // Percentages must total 100; the final milestone absorbs rounding in cents.
+  const milestonePercentages = [30, 40, 30];
+
+  function calculateMilestones(totalCents) {
+    let remaining = totalCents;
+    return milestonePercentages.map((percent, index) => {
+      const cents = index === milestonePercentages.length - 1
+        ? remaining : Math.round(totalCents * percent / 100);
+      remaining -= cents;
+      return cents;
+    });
+  }
+
+  function initializePaymentCalculator() {
+    const input = container.querySelector('#project-price');
+    const amounts = [...container.querySelectorAll('[data-payment-amount]')];
+    const total = container.querySelector('#payment-total');
+    const error = container.querySelector('#payment-error');
+    const money = cents => `CHF ${(cents / 100).toFixed(2)}`;
+    container.querySelectorAll('[data-payment-percent]').forEach((label, index) => {
+      label.textContent = `${milestonePercentages[index]}%`;
+    });
+    container.querySelectorAll('.payment-distribution span').forEach((segment, index) => {
+      segment.style.flexGrow = milestonePercentages[index];
+    });
+    function updatePayments() {
+      const valid = input.value !== '' && input.validity.valid;
+      input.setAttribute('aria-invalid', String(!valid));
+      error.hidden = valid;
+      const cents = valid ? Math.round(Number(input.value) * 100) : null;
+      const milestones = valid ? calculateMilestones(cents) : [];
+      amounts.forEach((amount, index) => {
+        amount.textContent = valid ? money(milestones[index]) : '—';
+      });
+      total.textContent = valid ? money(cents) : '—';
+    }
+    input.addEventListener('input', updatePayments);
+    updatePayments();
+  }
+
   function showLoadingState() {
     container.innerHTML = '<div class="services-content"><p role="status">Loading services…</p></div>';
     container.setAttribute('aria-busy', 'true');
@@ -21,7 +61,7 @@
     showLoadingState();
     loadingPromise = (async () => {
       try {
-        const response = await fetch('services.html');
+        const response = await fetch('services.html?v=payments-2');
         if (!response.ok) throw new Error('Services request failed');
         const html = await response.text();
         const template = document.createElement('template');
@@ -30,6 +70,7 @@
           throw new Error('Invalid services content');
         }
         container.replaceChildren(template.content);
+        initializePaymentCalculator();
         contentLoaded = true;
         dialog.setAttribute('aria-labelledby', 'services-title');
       } catch {

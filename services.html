@@ -143,8 +143,22 @@
                 <i class="bi bi-translate" aria-hidden="true"></i>
                 <div>
                     <h4>Multilingual Support</h4>
-                    <p>German and English.</p>
+                    <p>Communicate in your preferred language.</p>
+                    <ul class="service-languages" aria-label="Customer communication languages">
+                        <li lang="de"><span aria-hidden="true">🇩🇪</span> Deutsch</li>
+                        <li lang="en"><span aria-hidden="true">🇬🇧</span> English</li>
+                        <li lang="fr"><span aria-hidden="true">🇫🇷</span> Français</li>
+                        <li lang="vi"><span aria-hidden="true">🇻🇳</span> Tiếng Việt</li>
+                    </ul>
                 </div>
+            </div>
+            <div>
+                <i class="bi bi-wallet2" aria-hidden="true"></i>
+                <div><h4>Flexible Payments</h4><p>Milestone-based payments for larger projects.</p></div>
+            </div>
+            <div>
+                <i class="bi bi-diagram-2" aria-hidden="true"></i>
+                <div><h4>Iterative Delivery</h4><p>Review progress and provide feedback throughout development.</p></div>
             </div>
         </div>
     </section>
@@ -177,6 +191,26 @@
                 <p>Receive your deliverables, source files and invoice.</p>
             </div>
         </fieldset>
+    </section>
+    <section class="service-panel service-payments" aria-labelledby="payments-title">
+        <h3 id="payments-title"><i class="bi bi-wallet2" aria-hidden="true"></i> Flexible Payment Options</h3>
+        <p>Larger projects can be divided into agreed milestones, allowing you to review progress and spread payments throughout the project.</p>
+        <div class="payment-calculator">
+            <label for="project-price">Illustrative project price (CHF)</label>
+            <input id="project-price" type="number" min="0" max="1000000000" step="0.01" value="600" inputmode="decimal" aria-describedby="payment-error payment-disclaimer">
+            <p id="payment-error" role="status" hidden>Enter a price from CHF 0 to CHF 1,000,000,000 with up to two decimal places.</p>
+            <div class="payment-distribution" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="payment-results" aria-live="polite" aria-atomic="true">
+                <ol class="payment-milestones">
+                    <li><div><h4>Project Kickoff</h4><p>Requirements and project planning.</p></div><div class="payment-figures"><span data-payment-amount>CHF 180.00</span><span data-payment-percent>30%</span></div></li>
+                    <li><div><h4>Development &amp; Review</h4><p>Intermediate deliverables and customer feedback.</p></div><div class="payment-figures"><span data-payment-amount>CHF 240.00</span><span data-payment-percent>40%</span></div></li>
+                    <li><div><h4>Final Delivery</h4><p>Final approval and source file handover.</p></div><div class="payment-figures"><span data-payment-amount>CHF 180.00</span><span data-payment-percent>30%</span></div></li>
+                </ol>
+                <div class="payment-total"><strong>Total fixed price</strong><span id="payment-total">CHF 600.00</span></div>
+            </div>
+        </div>
+        <p>No additional instalment fees. Payment schedule agreed before work begins.</p>
+        <p id="payment-disclaimer" class="payment-disclaimer">This calculator is illustrative. Actual milestones, payment schedules and project prices are agreed individually before work begins.</p>
     </section>
     <section>
         <h3>Products</h3>
