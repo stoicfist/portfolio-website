@@ -1,0 +1,66 @@
+/* Styles scoped to the services overlay; portfolio styles remain unchanged. */
+#services-trigger { border-color: #80659f; }
+#services-trigger:active { background: #352c40; }
+#services-dialog { --accent: #bba0e0; box-sizing: border-box; width: min(920px, calc(100% - 32px)); max-height: calc(100dvh - 40px); padding: 0; border: 1px solid #333; border-radius: 18px; background: #111; color: #eee; overscroll-behavior: contain; }
+#services-dialog::backdrop { background: rgb(0 0 0 / 78%); }
+body.services-open { overflow: hidden; }
+.services-bar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; background: #111; border-bottom: 1px solid #333; color: #ccc; }
+#services-dialog button { font: inherit; color: inherit; cursor: pointer; }
+#services-close { width: 44px; height: 44px; font-size: 28px !important; background: transparent; border: 0; border-radius: 8px; }
+.services-content { padding: 28px 24px; }
+.services-content section { margin-top: 30px; }
+#services-title { font-size: 30px; }
+#services-dialog h3 { font-size: 23px; margin-bottom: 18px; }
+#services-dialog h4 { font-size: 19px; margin: 12px 0; }
+#services-dialog p { margin: 10px 0; }
+.services-eyebrow { text-transform: uppercase; font-size: 13px; letter-spacing: .06em; }
+#services-dialog .services-accent, #services-dialog .services-price, #services-dialog .bi { color: var(--accent); }
+.services-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.service-card, .service-panel { padding: 20px; background: #202020; border-radius: 14px; }
+.service-card { border: 1px solid #333; }
+.service-card > .bi { font-size: 24px; }
+.services-price { font-size: 19px; font-weight: 600; }
+.service-card details { border-top: 1px solid #383838; margin-top: 24px; }
+.service-card summary { padding: 16px 0; cursor: pointer; color: #ccc; min-height: 24px; }
+.service-card li { margin-bottom: 12px; color: #bbb; line-height: 1.6; }
+.service-card ul { padding-left: 20px; }
+.service-options { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin-bottom: 14px; }
+.service-options button, .service-options label { padding: 14px 8px; border: 1px solid #333; border-radius: 10px; background: #202020; overflow-wrap: anywhere; }
+.service-options .bi { display: block; font-size: 22px; margin-bottom: 10px; }
+.service-options input:checked + label { background: #302739; border-color: var(--accent); }
+#services-dialog button:hover, .service-options label:hover { background: #38303f; }
+#services-dialog :focus-visible, #services-trigger:focus-visible { outline: 2px solid #bba0e0; outline-offset: 3px; }
+.services-benefits > div { display: flex; gap: 12px; }
+.services-benefits .bi { margin-top: 14px; }
+.service-steps { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.service-steps label { position: relative; }
+.service-steps label:not(:nth-of-type(4))::after { content: '›'; position: absolute; right: -8px; top: 40%; color: #aaa; }
+.service-status { float: right; background: #363636; padding: 4px 10px; border-radius: 20px; font-size: 13px; }
+.service-contact { display: block; padding: 14px; background: #333; border-radius: 24px; text-align: center; color: #eee !important; }
+#services-dialog footer { border-top: 1px solid #333; padding-top: 20px; color: #aaa; }
+@media(max-width: 600px) { #services-dialog { width: calc(100% - 12px); max-height: calc(100dvh - 12px); border-radius: 12px; } .services-content { padding: 20px 16px; } .services-bar { padding: 8px 16px; } .services-grid { grid-template-columns: 1fr; } .service-options button, .service-options label { font-size: 12px !important; } .service-card, .service-panel { padding: 16px; } }
+@media(prefers-reduced-motion: reduce) { #services-trigger, #services-dialog * { transition: none; animation: none; } }
+
+/* Keep native radio controls focusable; labels retain the existing card design. */
+.services-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.service-choice { min-width: 0; border: 0; padding: 0; margin: 0; }
+.service-choice label { text-align: center; cursor: pointer; }
+.service-choice input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 3px; }
+.service-choice-panel { display: none; grid-column: 1 / -1; margin-top: 6px; }
+#processing-0:checked ~ #processing-description-0 { display: block; }
+#processing-1:checked ~ #processing-description-1 { display: block; }
+#processing-2:checked ~ #processing-description-2 { display: block; }
+#workflow-0:checked ~ #workflow-description-0 { display: block; }
+#workflow-1:checked ~ #workflow-description-1 { display: block; }
+#workflow-2:checked ~ #workflow-description-2 { display: block; }
+#workflow-3:checked ~ #workflow-description-3 { display: block; }

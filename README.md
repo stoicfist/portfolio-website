@@ -30,13 +30,33 @@ The website is continuously updated as I complete new projects, competitions, an
 
 ```text
 .
-├── index.html
-├── style.css
-├── images/
-├── favicons.ico
-├── favicons.png
+├── index.html          # Portfolio and minimal Services dialog shell
+├── services.html       # Lazily fetched Services content fragment
+├── styles.css          # Shared portfolio styles
+├── services.css        # Services overlay styles
+├── js/
+│   ├── fireworks.js
+│   └── services.js     # Loading, dialog lifecycle and URL synchronization
+├── image/
+├── favicon.ico
+├── favicon.png
 └── README.md
 ```
+
+## Services development and publishing
+
+Run `python3 -m http.server 8000` from the repository root and visit
+`http://localhost:8000/#services`. Fetch requires HTTP; opening `index.html`
+through `file://` is unsupported. The fragment is requested on first opening,
+retained in the DOM for subsequent openings, and can be retried after an error.
+Concurrent openings share one pending request.
+
+Publish `services.html` at the same level as `index.html`, alongside both CSS
+files and the `js/` directory, using the existing static-site upload process.
+Serve it as `text/html`. Include it in any CloudFront invalidation when changing
+Services content. No deployment script or infrastructure configuration is tracked
+in this repository; an external upload allowlist must include this new file.
+
 
 ## Note
 
@@ -73,3 +93,7 @@ For now, I'm prioritizing new features and content over restructuring the projec
 ---
 
 ⭐ If you like this project, feel free to leave a star!
+
+Services cards use native `details` elements. Processing and workflow choices use
+native radio groups with CSS-selected descriptions. Edit descriptions and starting
+prices directly in `services.html`; no JavaScript component initialization is needed.
