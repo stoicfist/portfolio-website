@@ -210,6 +210,31 @@ p {
     box-sizing: border-box;
 }
 
+.competition-capabilities {
+    padding-left: 1.25rem;
+    color: #bdbdbd;
+    line-height: 1.7;
+}
+
+.competition-capabilities li + li {
+    margin-top: 0.35rem;
+}
+
+.wattson-dashboard {
+    margin: 1.5rem 0;
+}
+
+.wattson-dashboard .competition-team-photo {
+    margin: 0;
+}
+
+.wattson-dashboard figcaption {
+    margin-top: 0.5rem;
+    color: #aaa;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
 .competition-facts {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));

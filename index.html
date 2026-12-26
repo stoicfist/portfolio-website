@@ -244,7 +244,112 @@
                 </details>
             </article>
 
+            <article class="competition-card">
+                <div class="competition-header">
+                    <span class="competition-type">Sprintd Basel · GreenTech Edition · November 2026</span>
+                    <span class="competition-badge">Hackathon prototype</span>
+                </div>
 
+                <h3>WattsON – Green AI &amp; Cloud Analytics</h3>
+
+                <p class="competition-subtitle">
+                    Green AI &amp; Data: GreenOps for SMEs
+                </p>
+
+                <p class="competition-description">
+                    A collaborative prototype exploring cloud, AI and SaaS expenditure alongside energy use and
+                    estimated emissions, with data-driven optimization and AI-assisted decision support.
+                </p>
+
+                <div class="competition-meta">
+                    <span>Python</span>
+                    <span>FastAPI</span>
+                    <span>Docker</span>
+                    <span>FinOps</span>
+                    <span>Green IT</span>
+                    <span>LLM Integration</span>
+                </div>
+
+                <a class="competition-link" href="https://github.com/noahvogt/h4ckerss"
+                    target="_blank" rel="noopener noreferrer">
+                    <i class="bi bi-github" aria-hidden="true"></i>
+                    GitHub Repository
+                    <span aria-hidden="true">↗</span>
+                </a>
+
+                <details class="competition-details">
+                    <summary>More about the competition</summary>
+
+                    <div class="competition-details-content">
+                        <p>
+                            Built for the <em>Green AI &amp; Data: GreenOps for SMEs</em> case at sprintd Basel’s
+                            GreenTech Edition. The public repository history identifies the contributors below;
+                            it does not document an official roster or individual roles.
+                        </p>
+
+                        <ul class="competition-capabilities">
+                            <li>Analyzes cloud, AI and SaaS expenditure, and estimates energy use and CO₂ emissions.</li>
+                            <li>Evaluates cost-saving and sustainability measures using the supplied case data.</li>
+                            <li>Provides AI-assisted decision support with source references.</li>
+                            <li>Tracks API token usage and estimates LLM request costs.</li>
+                            <li>Falls back to deterministic local assistant responses when no API key is configured.</li>
+                            <li>Rebuilds derived facts and measures through reproducible Python data pipelines.</li>
+                        </ul>
+
+                        <section class="architecture-section">
+                            <h4>System Architecture</h4>
+
+                            <p>
+                                Docker Compose runs the API and frontend together in one container.
+                            </p>
+
+                            <pre class="architecture-diagram" tabindex="0" role="region"
+                                aria-label="WattsON system architecture">
+┌───────────────────┐
+│ Case CSV / JSONL  │
+└─────────┬─────────┘
+          ▼
+┌───────────────────┐
+│ Python pipelines  │
+│ facts + measures  │
+└─────────┬─────────┘
+          ▼
+┌───────────────────┐
+│ FastAPI API + UI  │
+└─────────┬─────────┘
+          ▼
+   WattsON Guide
+  ├── optional LLM
+  └── local fallback
+</pre>
+                        </section>
+
+                        <figure class="wattson-dashboard">
+                            <img
+                                src="image/wattson-dashboard.webp"
+                                alt="WattsON prototype dashboard comparing modelled annual cost and CO₂ emissions before and after a recommended package"
+                                class="competition-team-photo"
+                                loading="lazy"
+                            >
+                            <figcaption>
+                                Hackathon prototype dashboard. The displayed savings and emission reductions are
+                                modelled estimates, not measured customer results.
+                            </figcaption>
+                        </figure>
+
+                        <section class="team-section">
+                            <h4>Repository Contributors</h4>
+
+                            <p>
+                                <a href="https://github.com/stoicfist" target="_blank" rel="noopener noreferrer">Peter Ngo</a>,
+                                <a href="https://github.com/noahvogt" target="_blank" rel="noopener noreferrer">Noah Vogt</a>,
+                                <a href="https://github.com/licheng1221" target="_blank" rel="noopener noreferrer">Cheng Li</a>,
+                                <a href="https://github.com/nikhilsolutioneer" target="_blank" rel="noopener noreferrer">Nikhil</a>
+                            </p>
+                        </section>
+                    </div>
+                </details>
+            </article>
         </section>
 
         <!-- PROJECTS -->
