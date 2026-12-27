@@ -5,34 +5,64 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- TITLE -->
-    <title>Peter Ngo | Cloud & Software Developer</title>
-
-    <!-- SEO -->
-    <meta name="description"
-        content="Peter Ngo – Cloud & Software Developer building scalable systems and exploring computational models of experience." />
+    <title>Peter Ngo | Cloud &amp; Software Engineering</title>
+    <meta name="description" content="I’m Peter Ngo. I build cloud software, study computational models of experience, and offer professional LaTeX services." />
     <meta name="author" content="Peter Ngo" />
+    <link rel="canonical" href="https://www.peterngo.ch/" />
 
-    <!-- FAVICON -->
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=3" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3" />
 
-    <!-- OPEN GRAPH (für Preview) -->
-    <meta property="og:title" content="Peter Ngo | Portfolio" />
-    <meta property="og:description"
-        content="Cloud & Software Developer building scalable systems and independent research." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Peter Ngo" />
+    <meta property="og:url" content="https://www.peterngo.ch/" />
+    <meta property="og:title" content="Peter Ngo | Engineering beyond code." />
+    <meta property="og:description" content="I’m Peter Ngo. I build cloud software, study computational models of experience, and offer professional LaTeX services." />
     <meta property="og:image" content="https://www.peterngo.ch/image/prev.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="496" />
     <meta property="og:image:height" content="626" />
     <meta property="og:image:alt" content="Portrait of Peter Ngo" />
-    <meta property="og:url" content="https://peterngo.ch" />
-    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Peter Ngo | Engineering beyond code." />
+    <meta name="twitter:description" content="I’m Peter Ngo. I build cloud software, study computational models of experience, and offer professional LaTeX services." />
+    <meta name="twitter:image" content="https://www.peterngo.ch/image/prev.jpg" />
+    <meta name="twitter:image:alt" content="Portrait of Peter Ngo" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://www.peterngo.ch/#person",
+          "name": "Peter Ngo",
+          "alternateName": "Ngoc Son Peter Ngo",
+          "url": "https://www.peterngo.ch/",
+          "image": "https://www.peterngo.ch/image/prev.jpg",
+          "jobTitle": "Cloud & Software Developer"
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.peterngo.ch/#website",
+          "url": "https://www.peterngo.ch/",
+          "name": "Peter Ngo",
+          "inLanguage": "en",
+          "publisher": {
+            "@id": "https://www.peterngo.ch/#person"
+          }
+        }
+      ]
+    }
+    </script>
 
     <!-- STYLES -->
     <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" media="print" onload="this.media='all'"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+    <noscript>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+    </noscript>
 
     <link rel="stylesheet" href="services.css?v=payments-2" />
     <script src="js/services.js?v=payments-2" defer></script>
@@ -49,14 +79,14 @@
         <section class="hero">
             <div class="hero-text">
                 <h1>Peter Ngo (Ngoc Son)</h1>
-                <h2>Cloud & Software Developer</h2>
+                <h2>Engineering beyond code.</h2>
                 <p>
-                    Building scalable cloud systems and exploring computational models of experience through independent
-                    research.
+                    I build cloud software, study computational models of experience through independent research,
+                    and help people prepare technical documents in LaTeX.
                 </p>
 
                 <p class="hero-note">
-                    Deployed using AWS (S3 + CloudFront)
+                    Built with precision. Driven by curiosity.
                 </p>
 
                 <div class="buttons">
@@ -69,7 +99,7 @@
 
             <div class="hero-image">
                 <div class="image-wrapper">
-                    <img src="image/de_ich.webp" width="540" height="720" class="profile-img" alt="Portrait of Peter Ngo hiking" />
+                    <img src="image/de_ich.webp" fetchpriority="high" width="540" height="720" class="profile-img" alt="Portrait of Peter Ngo hiking" />
                 </div>
             </div>
         </section>
@@ -154,9 +184,9 @@
                 </p>
 
                 <p class="competition-description">
-                    Developed a Rust-based prototype for power quality monitoring, collecting real-time measurements from Janitza UMG 605-Pro 
+                    I helped develop a Rust-based prototype for power quality monitoring, collecting real-time measurements from Janitza UMG 605-Pro
                     via Modbus TCP and transmitting them through a simulated SCION network using PocketSCION.
-                    Contributed to anomaly detection and monitoring of electrical measurements.
+                    I contributed to anomaly detection and monitoring of electrical measurements.
                 </p>
 
                 <div class="competition-meta">
@@ -266,8 +296,8 @@
                 </p>
 
                 <p class="competition-description">
-                    A collaborative prototype exploring cloud, AI and SaaS expenditure alongside energy use and
-                    estimated emissions, with data-driven optimization and AI-assisted decision support.
+                    I contributed to a prototype that compares cloud, AI and SaaS spending with energy use and
+                    estimated emissions.
                 </p>
 
                 <div class="competition-meta">
@@ -291,7 +321,7 @@
 
                     <div class="competition-details-content">
                         <p>
-                            Built for the <em>Green AI &amp; Data: GreenOps for SMEs</em> case at sprintd Basel’s
+                            We built the prototype for the <em>Green AI &amp; Data: GreenOps for SMEs</em> case at sprintd Basel’s
                             GreenTech Edition. The public repository history identifies the contributors below;
                             it does not document an official roster or individual roles.
                         </p>
@@ -457,13 +487,11 @@
 
             <div class="contact-content">
                 <p>
-                    I’m always open to exchange ideas about software development,
-                    cloud technologies, research, or interesting projects.
+                    I’m happy to talk about software, research, or a LaTeX project you have in mind.
                 </p>
 
                 <p>
-                    For questions, collaborations, or professional opportunities,
-                    feel free to contact me by email.
+                    Email me if you’d like to work together.
                 </p>
 
                 <a class="contact-email" href="mailto:peter.ngo@hispeed.ch">
